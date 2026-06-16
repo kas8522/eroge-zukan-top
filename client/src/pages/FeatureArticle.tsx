@@ -10,27 +10,28 @@ import NotFound from "@/pages/NotFound";
 
 const siteNavLinks = [
   { label: "トップページ", href: "/" },
-  { label: "人気ランキング", href: "/ranking" },
-  { label: "セール情報", href: "/sale" },
+  { label: "注目作品", href: "/ranking" },
+  { label: "作品一覧", href: "/games" },
+  { label: "低価格・注目作品", href: "/sale" },
   { label: "特集まとめ", href: "/features" },
 ];
 
 function getCtaLinks(slug: string) {
   if (slug === "beginner") {
     return [
-      { label: "人気ランキングを見る", href: "/ranking" },
-      { label: "作品詳細を見る", href: "/game/1" },
+      { label: "FANZA掲載作品一覧", href: "/games" },
+      { label: "同人ゲーム", href: "/genres/doujin" },
     ];
   }
   if (slug === "sale-low-price") {
     return [
-      { label: "セール情報を見る", href: "/sale" },
+      { label: "低価格・注目作品", href: "/sale" },
       { label: "初心者向けガイド", href: "/features/beginner" },
     ];
   }
   return [
-    { label: "人気ランキングを見る", href: "/ranking" },
-    { label: "セール情報を見る", href: "/sale" },
+    { label: "注目作品", href: "/ranking" },
+    { label: "FANZA掲載作品一覧", href: "/games" },
   ];
 }
 

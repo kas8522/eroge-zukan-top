@@ -1,6 +1,4 @@
-// Footer.tsx
-// デザイン: シンプルな白フッター、利用規約・プライバシー・問い合わせ・運営者情報
-// コピーライト: © 2026 EROGE ZUKAN All Rights Reserved.
+import SiteNotice from "@/components/SiteNotice";
 import { Link } from "wouter";
 import Logo from "./Logo";
 
@@ -19,9 +17,10 @@ export default function Footer() {
   return (
     <footer className="border-t py-6" style={{ background: "oklch(1 0 0)", borderColor: "oklch(0.92 0.02 355)" }}>
       <div className="container">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col items-center gap-2 sm:items-start">
             <Logo size="sm" showSubcopy={false} />
+            <SiteNotice compact />
             <p className="text-[10px]" style={{ color: "oklch(0.65 0.04 310)" }}>
               © 2026 EROGE ZUKAN All Rights Reserved.
             </p>

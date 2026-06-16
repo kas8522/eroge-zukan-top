@@ -70,7 +70,7 @@ export interface Notice {
 
 export const notices: Notice[] = [
   { id: 1, date: "05/24", text: "新作レビューを追加しました", href: "/reviews" },
-  { id: 2, date: "05/23", text: "ランキングを更新しました", href: "/ranking" },
+  { id: 2, date: "05/23", text: "注目作品を更新しました", href: "/ranking" },
   { id: 3, date: "05/22", text: "特集ページを公開しました", href: "/features" },
 ];
 

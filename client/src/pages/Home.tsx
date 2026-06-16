@@ -1,17 +1,11 @@
 // Home.tsx — エロゲ図鑑 TOPページ
-// PC: MiddleRowSection（新作・セール・同人・プレイ環境を4カラム横並び）
-// スマホ: 各セクション縦積み（新作→セール→同人→プレイ環境）
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
-import NewReleasesSection from "@/components/NewReleasesSection";
-import SaleSection from "@/components/SaleSection";
-import DoujinSection from "@/components/DoujinSection";
-import PlayEnvironmentSection from "@/components/PlayEnvironmentSection";
-import MiddleRowSection from "@/components/MiddleRowSection";
+import HomeCatalogSections from "@/components/HomeCatalogSections";
 import FeatureReviewGenreSection from "@/components/FeatureReviewGenreSection";
-import FollowCTA from "@/components/FollowCTA";
 import Footer from "@/components/Footer";
+import SiteNotice from "@/components/SiteNotice";
 
 export default function Home() {
   return (
@@ -19,25 +13,17 @@ export default function Home() {
       <Header />
       <AffiliateDisclosure />
       <main className="flex-1">
+        <div className="container pt-3 pb-1">
+          <div className="rounded-2xl border bg-white px-4 py-4 sm:px-5" style={{ borderColor: "oklch(0.92 0.02 355)" }}>
+            <p className="text-sm sm:text-base leading-relaxed mb-3" style={{ color: "oklch(0.25 0.03 310)" }}>
+              エロゲ図鑑は、FANZA掲載の18歳以上向けPCゲームを初心者にも探しやすく整理した紹介サイトです。ジャンル・価格・メーカー別に、気になる作品を見つけられます。
+            </p>
+            <SiteNotice compact />
+          </div>
+        </div>
         <HeroSection />
-
-        {/* 注目の新作: スマホのみ表示（PC版はMiddleRowSectionに統合） */}
-        <div className="lg:hidden">
-          <NewReleasesSection />
-        </div>
-
-        {/* PC: 4カラム横並び（新作・セール・同人・プレイ環境） */}
-        <MiddleRowSection />
-
-        {/* スマホ: 縦積み（セール→同人→プレイ環境） */}
-        <div className="lg:hidden">
-          <SaleSection />
-          <DoujinSection />
-          <PlayEnvironmentSection />
-        </div>
-
+        <HomeCatalogSections />
         <FeatureReviewGenreSection />
-        <FollowCTA />
       </main>
       <Footer />
     </div>

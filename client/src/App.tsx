@@ -18,6 +18,8 @@ import Doujin from "@/pages/Doujin";
 import Makers from "@/pages/Makers";
 import Search from "@/pages/Search";
 import Contact from "@/pages/Contact";
+import Games from "@/pages/Games";
+import GenresDoujin from "@/pages/GenresDoujin";
 import About from "@/pages/About";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
@@ -30,6 +32,8 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/game/:id"} component={GameDetail} />
       <Route path="/ranking" component={Ranking} />
+      <Route path="/games" component={Games} />
+      <Route path="/genres/doujin" component={GenresDoujin} />
       <Route path="/sale" component={Sale} />
       <Route path="/genres" component={Genres} />
       <Route path="/environment" component={Environment} />

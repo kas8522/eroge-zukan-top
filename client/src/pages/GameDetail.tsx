@@ -2,7 +2,7 @@
 import { gameDetails, environmentItems } from "@/data/mockData";
 import { fanzaProducts, type FanzaProduct } from "@/data/fanzaProducts";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
-import { Heart, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useRoute } from "wouter";
 import { useEffect, useMemo } from "react";
@@ -69,19 +69,8 @@ function resolveGamePage(gameId: number): DisplayGameDetail | null {
     return null;
   }
 
-  const mockDetail = gameDetails.find((g) => g.id === gameId);
   const fanzaProduct = fanzaProducts[gameId - 1];
-
-  if (mockDetail) {
-    return {
-      fanzaOnly: false,
-      priceLabel: formatPriceLabel(undefined, mockDetail.price),
-      detail: {
-        ...mockDetail,
-        fanzaUrl: fanzaProduct?.affiliateUrl ?? mockDetail.fanzaUrl,
-      },
-    };
-  }
+  const mockDetail = gameDetails.find((g) => g.id === gameId);
 
   if (fanzaProduct) {
     const detail = buildDetailFromFanzaProduct(gameId, fanzaProduct);
@@ -89,6 +78,14 @@ function resolveGamePage(gameId: number): DisplayGameDetail | null {
       fanzaOnly: true,
       priceLabel: formatPriceLabel(fanzaProduct.price, detail.price),
       detail,
+    };
+  }
+
+  if (mockDetail) {
+    return {
+      fanzaOnly: false,
+      priceLabel: formatPriceLabel(undefined, mockDetail.price),
+      detail: mockDetail,
     };
   }
 
@@ -605,6 +602,7 @@ export default function GameDetail() {
           )}
 
           {/* ===== この作品を快適に楽しむなら ===== */}
+          {!fanzaOnly && (
           <section className="mb-12">
             <h2 className="text-lg font-bold mb-4" style={{ color: "oklch(0.18 0.03 310)" }}>この作品を快適に楽しむなら</h2>
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 lg:gap-3">
@@ -613,6 +611,7 @@ export default function GameDetail() {
               ))}
             </div>
           </section>
+          )}
 
         </div>
       </main>
